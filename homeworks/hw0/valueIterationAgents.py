@@ -190,7 +190,18 @@ class ValueIterationAgent(Agent):
           value iteration, V_k+1(...) depends on V_k(...)'s.
         """
         "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+
+        def v_next(state):
+            return ( 
+                max( (sum(p * (self.mdp.getReward(state, action, state_next) 
+                               + self.discount * self.values[state_next])
+                for state_next, p in self.mdp.getTransitionStatesAndProbs(state, action) ) 
+                for action in self.mdp.getPossibleActions(state)), default=float('-inf'))
+            )
+
+        for i in range(self.iterations):
+            states = self.mdp.getStates()
+            self.values = util.Counter([(state, v_next(state)) for state in states])
 
     def getValue(self, state):
         """
@@ -204,7 +215,9 @@ class ValueIterationAgent(Agent):
           value function stored in self.values.
         """
         "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+        return sum(p * (self.mdp.getReward(state, action, state_next) 
+                               + self.discount * self.values[state_next])
+                for state_next, p in self.mdp.getTransitionStatesAndProbs(state, action) )
 
     def computeActionFromValues(self, state):
         """
@@ -216,7 +229,15 @@ class ValueIterationAgent(Agent):
           terminal state, you should return None.
         """
         "*** YOUR CODE HERE ***"
-        util.raiseNotDefined()
+
+        actions = self.mdp.getPossibleActions(state)
+        best_action = max( (self.computeQValueFromValues(state, action) for action in actions), default=0)
+
+        for action in actions:
+            if(self.computeQValueFromValues(state, action) == best_action):
+                return action
+
+        return None
 
     def getPolicy(self, state):
         return self.computeActionFromValues(state)
