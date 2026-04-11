@@ -97,9 +97,9 @@ def queueBasedSearch(problem: SearchProblem, queue, searchHeuristic=None, costFn
             break
         succ = problem.getSuccessors(curState)
         for edge in succ: # add all succ to queue
-            if(edge[0] in popped):
-                continue
             if(costFn == None):
+                if(edge[0] in popped):
+                    continue
                 if(isBFS and edge[0] in parent):
                     continue
                 queue.push(edge)
