@@ -732,8 +732,8 @@ class Game:
     def value_iteration(self, mdp, n_iter=100):
         self.display.initialize(self.state.data)     
         agent = self.agents[0]
-        breakpoint()
+        #breakpoint()
         self.display.displayValues(agent, mdp, message = "VALUES AFTER xxx ITERATIONS")
-        breakpoint()
+        #breakpoint()
         self.display.pause()
         self.display.finish()

@@ -190,6 +190,7 @@ class ValueIterationAgent(Agent):
           value iteration, V_k+1(...) depends on V_k(...)'s.
         """
         "*** YOUR CODE HERE ***"
+        print("Running value iteration...")
 
         def v_next(state):
             return ( 
@@ -202,6 +203,8 @@ class ValueIterationAgent(Agent):
         for i in range(self.iterations):
             states = self.mdp.getStates()
             self.values = util.Counter([(state, v_next(state)) for state in states])
+
+        print("Value iteration completed.")
 
     def getValue(self, state):
         """
