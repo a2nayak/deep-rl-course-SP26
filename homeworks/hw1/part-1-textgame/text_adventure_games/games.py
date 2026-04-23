@@ -92,6 +92,8 @@ class Game:
 
         while True:
             command = input("\n> ")
+            if(command == "quit"):
+                break
             self.parser.parse_command(command)
             if self.is_game_over():
                 break
